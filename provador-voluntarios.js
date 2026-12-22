@@ -1,3 +1,5 @@
+/* PL 22/12/2026: iOS 15 nao tem AbortSignal.timeout (a prova quebrava ao baixar as fotos do produto) */
+;(function(){try{if(typeof AbortSignal!=='undefined'&&typeof AbortController!=='undefined'&&!AbortSignal.timeout){AbortSignal.timeout=function(ms){var c=new AbortController();setTimeout(function(){c.abort();},ms);return c.signal;};}}catch(e){}})();
 /* PL recupera prova (28/11/2026): se a conexão com o gerador cair (rede móvel, navegador do Instagram/Facebook,
    tela bloqueada) ou o proxy responder 502/503/504, o gerador termina a prova mesmo assim e guarda a imagem pelo
    código req_id. Em vez de mostrar ALTA DEMANDA, o widget busca a prova pronta por até 3 min. */
